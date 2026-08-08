@@ -17,20 +17,19 @@
             this.loginButton= page.getByRole('button',{name:'Login'});
             this.loginErrorMessage = page.locator('[data-test="error"]');
             
-        }
+        };
 
 
         async navigateToTheUrl(){
 
             await this.page.goto('/');
-
-        }
+        };
 
         async performLogin(username:string, password:string){
             await this.userName.fill(username);
             await this.password.fill(password);
             await this.loginButton.click();
-        }
+        };
 
         async verifyLoginPage(){
             await expect(this.page).toHaveURL('/');
