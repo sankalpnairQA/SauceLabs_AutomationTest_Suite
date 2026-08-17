@@ -1,4 +1,4 @@
-import { test } from '@playwright/test';
+import { test } from '../../Fixtures/fixtures';
 
 import { LoginPage } from '../../pages/LoginPage';
 import { ProductsPage } from '../../pages/ProductsPage';
@@ -14,16 +14,9 @@ import { checkOutCompleteData } from '../../test-data/checkOutCompleteData';
 
 let checkOutCompletePage: CheckOutCompletePage;
 
-test.beforeEach(async ({ page }) => {
+test.beforeEach(async ({ loginPage,productsPage,cartPage,checkOutInfoPage,checkoutOverviewPage}) => {
 
-    const loginPage = new LoginPage(page);
-    const productsPage = new ProductsPage(page);
-    const cartPage = new CartPage(page);
-    const checkOutInfoPage = new CheckOutInfoPage(page);
-    const checkOutOverviewPage = new CheckoutOverviewPage(page);
-
-
-    await loginPage.navigateToTheUrl();
+        await loginPage.navigateToTheUrl();
 
     await loginPage.performLogin(usercreds.positive.username,usercreds.positive.password);
 
@@ -37,11 +30,11 @@ test.beforeEach(async ({ page }) => {
 
     await checkOutInfoPage.clickContinue();
 
-    await checkOutOverviewPage.clickFinish();
+    await checkoutOverviewPage.clickFinish();
 
 });
 
-test('Verify Checkout Complete Page', async ({ page }) => {
+test('Verify Checkout Complete Page', async ({checkOutCompletePage,page}) => {
 
     checkOutCompletePage = new CheckOutCompletePage(page);
 
@@ -49,7 +42,7 @@ test('Verify Checkout Complete Page', async ({ page }) => {
 
 });
 
-test('Verify Success Header', async ({ page }) => {
+test('Verify Success Header', async ({ checkOutCompletePage,page }) => {
 
     checkOutCompletePage = new CheckOutCompletePage(page);
 
@@ -57,7 +50,7 @@ test('Verify Success Header', async ({ page }) => {
 
 });
 
-test('Verify Success Message', async ({ page }) => {
+test('Verify Success Message', async ({ checkOutCompletePage,page }) => {
 
     checkOutCompletePage = new CheckOutCompletePage(page);
 

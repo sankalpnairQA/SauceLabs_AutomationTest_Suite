@@ -1,4 +1,4 @@
-name: Playwright Automation - BeHappy Assignment
+name: Playwright Automation - sauceLabs
 
 on:
   push:
@@ -28,11 +28,9 @@ jobs:
       - name: Install Playwright Browsers
         run: npx playwright install --with-deps
 
-      - name: Run API Tests
-        run: npx playwright test --config=playwright.api.config.ts
 
       - name: Run UI Tests
-        run: npx playwright test --config=playwright.ui.config.ts
+        run: npx playwright test --config=playwright.config.ts
 
       - name: Upload Playwright Report
         if: always()

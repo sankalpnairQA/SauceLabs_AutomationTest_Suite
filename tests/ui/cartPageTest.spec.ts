@@ -1,41 +1,39 @@
-import {test,expect} from '@playwright/test';
-import { LoginPage } from '../../pages/LoginPage';
+import {expect} from '@playwright/test';
+import {test} from '../../Fixtures/fixtures';
+
 import { usercreds } from '../../test-data/loginData';
-import { ProductsPage } from '../../pages/ProductsPage';
+
 import { productDetails } from '../../test-data/productData';
-import { CartPage } from '../../pages/CartPage';
 
 
-let cartPage : CartPage;
 
-test.beforeEach(async({page})=>{
 
-    const loginPage = new LoginPage(page);
-    const productPage = new ProductsPage(page);
-    cartPage = new CartPage(page);
+
+test.beforeEach(async({loginPage,productsPage})=>{
+
 
     await loginPage.navigateToTheUrl();
     await loginPage.performLogin(usercreds.positive.username,usercreds.positive.password);
-    await productPage.addProductToCart(productDetails.productname);
-    await productPage.openCartPage();
-    })
+    await productsPage.addProductToCart(productDetails.productname);
+    await productsPage.openCartPage();
+    });
 
-test('Verify the cart page', async({page})=>{
-    cartPage = new CartPage(page);
+test('Verify the cart page', async({cartPage})=>{
+
     await cartPage.verifyCartPage();
     
 
 });
 
-test('verify the product on the cart page',async({page})=>{
-    cartPage = new CartPage(page);
+test('verify the product on the cart page',async({cartPage})=>{
+
     await expect(cartPage.productNameInCart).toHaveText(productDetails.productname);
 
 
 });
 
-test('Verify user is able to checkout', async({page})=>{
-    cartPage = new CartPage(page);
+test('Verify user is able to checkout', async({cartPage})=>{
+
     await cartPage.clickOnCheckout();
 
 

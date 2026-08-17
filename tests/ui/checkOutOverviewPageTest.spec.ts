@@ -1,5 +1,4 @@
-import { test } from '@playwright/test';
-
+import { test } from '../../Fixtures/fixtures';
 import { LoginPage } from '../../pages/LoginPage';
 import { ProductsPage } from '../../pages/ProductsPage';
 import { CartPage } from '../../pages/CartPage';
@@ -12,16 +11,8 @@ import { checkOutOverviewData } from '../../test-data/checkOutOverviewData';
 
 
 
-let checkOutOverviewPage: CheckoutOverviewPage;
+test.beforeEach(async ({loginPage,productsPage,cartPage,checkOutInfoPage}) => {
 
-test.beforeEach(async ({page}) => {
-
-    const loginPage = new LoginPage(page);
-    const productsPage = new ProductsPage(page);
-    const cartPage = new CartPage(page);
-    const checkoutInformationPage = new CheckOutInfoPage(page);
-
-    
 
     await loginPage.navigateToTheUrl();
 
@@ -38,50 +29,50 @@ test.beforeEach(async ({page}) => {
 
     await cartPage.clickOnCheckout();
 
-    await checkoutInformationPage.inputCheckOutDetails(checkOutTestData.Firstname,checkOutTestData.Lastname,checkOutTestData.Zip_postal_Code);
+    await checkOutInfoPage.inputCheckOutDetails(checkOutTestData.Firstname,checkOutTestData.Lastname,checkOutTestData.Zip_postal_Code);
 
-    await checkoutInformationPage.clickContinue();
-
-});
-
-test('Verify Checkout Overview page', async ({page}) => {
-    checkOutOverviewPage = new CheckoutOverviewPage(page);
-
-    await checkOutOverviewPage.verifyCheckoutOverviewPage();
+    await checkOutInfoPage.clickContinue();
 
 });
-test('Verify Product Name', async ({page}) => {
-    checkOutOverviewPage = new CheckoutOverviewPage(page);
-    await checkOutOverviewPage.verifyProductName(
+
+test('Verify Checkout Overview page', async ({checkoutOverviewPage,page}) => {
+  
+
+    await checkoutOverviewPage.verifyCheckoutOverviewPage();
+
+});
+test('Verify Product Name', async ({checkoutOverviewPage,page}) => {
+    checkoutOverviewPage = new CheckoutOverviewPage(page);
+    await checkoutOverviewPage.verifyProductName(
         productDetails.productname
     );
 
 });
 
-test('Verify Payment Information Label', async ({page}) => {
-    checkOutOverviewPage = new CheckoutOverviewPage(page);
-    await checkOutOverviewPage.verifyPaymentInformationLabel(checkOutOverviewData.paymentInformation);
+test('Verify Payment Information Label', async ({checkoutOverviewPage,page}) => {
+    checkoutOverviewPage = new CheckoutOverviewPage(page);
+    await checkoutOverviewPage.verifyPaymentInformationLabel(checkOutOverviewData.paymentInformation);
 
 });
 
-test('Verify Shipping Information Label', async ({page}) => {
-    checkOutOverviewPage = new CheckoutOverviewPage(page);
-    await checkOutOverviewPage.verifyShippingInformationLabel(
+test('Verify Shipping Information Label', async ({checkoutOverviewPage,page}) => {
+    checkoutOverviewPage = new CheckoutOverviewPage(page);
+    await checkoutOverviewPage.verifyShippingInformationLabel(
         checkOutOverviewData.shippingInformation
     );
 
 });
 
-test('Verify Item Total Label', async ({page}) => {
-    checkOutOverviewPage = new CheckoutOverviewPage(page);
-    await checkOutOverviewPage.verifyItemTotalLabel(
+test('Verify Item Total Label', async ({checkoutOverviewPage,page}) => {
+    checkoutOverviewPage = new CheckoutOverviewPage(page);
+    await checkoutOverviewPage.verifyItemTotalLabel(
         checkOutOverviewData.itemTotal
     );
 
 });
 
-test('Verify user is able to finish the order', async ({page}) => {
-    checkOutOverviewPage = new CheckoutOverviewPage(page);
-    await checkOutOverviewPage.clickFinish();
+test('Verify user is able to finish the order', async ({checkoutOverviewPage,page}) => {
+    checkoutOverviewPage = new CheckoutOverviewPage(page);
+    await checkoutOverviewPage.clickFinish();
 
 });

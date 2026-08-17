@@ -1,13 +1,11 @@
-import {test,expect} from '@playwright/test';
-import { LoginPage } from '../../pages/LoginPage';
+import {expect} from '@playwright/test';
+import {test} from '../../Fixtures/fixtures';
 import { usercreds } from '../../test-data/loginData';
 import { LoginErrorMessage } from '../../test-data/loginData';
 
 
 
-test('Verify if the user is able to successfully login',async ({page})=>{
-
-    const loginPage = new LoginPage(page);
+test('Verify if the user is able to successfully login',async ({loginPage,page})=>{
 
     await loginPage.navigateToTheUrl();
     await loginPage.verifyLoginPage();
@@ -18,9 +16,7 @@ test('Verify if the user is able to successfully login',async ({page})=>{
 
 });
 
-test('Verify if the user is displayed an errror message if using invalid credentials', async ({page})=>{
-
-    const loginPage = new LoginPage(page);
+test('Verify if the user is displayed an errror message if using invalid credentials', async ({loginPage})=>{
 
     await loginPage.navigateToTheUrl();
     await loginPage.verifyLoginPage();
